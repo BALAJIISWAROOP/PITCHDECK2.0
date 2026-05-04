@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Createvyral — Investor Pitch 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080808;
+  --bg2: #111;
+  --bg3: #181818;
+  --green: #22c55e;
+  --green-dim: rgba(34,197,94,0.1);
+  --green-border: rgba(34,197,94,0.22);
+  --white: #f1f5f9;
+  --gray: #6b7280;
+  --gray2: #9ca3af;
+  --border: rgba(255,255,255,0.06);
+  --fh: 'Syne', sans-serif;
+  --fb: 'DM Sans', sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{background:var(--bg);color:var(--white);font-family:var(--fb);overflow-x:hidden}
+
+/* TOPBAR */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:.9rem 3.5rem;background:rgba(8,8,8,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--fh);font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--white)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 2.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.nav-links{display:flex;gap:3px;flex-wrap:wrap}
+.nl{font-size:10px;color:var(--gray);padding:4px 11px;border:1px solid transparent;border-radius:100px;text-decoration:none;transition:all .2s;letter-spacing:.02em}
+.nl:hover{color:var(--green);border-color:var(--green-border);background:var(--green-dim)}
+.nav-r{font-size:10px;color:#333;letter-spacing:.08em}
+
+/* SLIDE */
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:5.5rem 5rem 3.5rem;position:relative;border-bottom:1px solid var(--border);max-width:1080px;margin:0 auto;width:100%}
+
+/* TYPE */
+.lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:1.1rem;font-weight:500;opacity:.85}
+h1{font-family:var(--fh);font-size:clamp(2.8rem,5.5vw,5.2rem);font-weight:800;line-height:1.03;letter-spacing:-.02em;color:var(--white);margin-bottom:1.4rem}
+h1 .g,h2 .g{color:var(--green)}
+h2{font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--white);margin-bottom:.9rem}
+.sub{font-size:14.5px;color:var(--gray2);max-width:560px;line-height:1.75;margin-bottom:2rem}
+.rule{width:34px;height:3px;background:var(--green);border-radius:2px;margin:1rem 0 1.6rem}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+
+/* STAT */
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:1.3rem 1.1rem;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.5}
+.stat-n{font-family:var(--fh);font-size:2.1rem;font-weight:800;color:var(--green);line-height:1;margin-bottom:4px}
+.stat-l{font-size:11px;color:var(--gray);letter-spacing:.03em}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:1.2rem 1.35rem;transition:border-color .2s}
+.card:hover{border-color:var(--green-border)}
+.card-accent{border-left:2px solid var(--green);border-radius:0 13px 13px 0}
+
+/* PLAN CARDS */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1.5rem 0;align-items:start}
+.plan{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.1rem;display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s}
+.plan:hover{border-color:var(--green-border)}
+.plan.hot{border-color:var(--green);background:rgba(34,197,94,.04)}
+.plan.elite{border-color:#a855f7;background:rgba(168,85,247,.04)}
+.plan-badge{display:block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 0;text-align:center;margin:-1.1rem -1.1rem .9rem;white-space:nowrap}
+.plan-badge.green{background:var(--green);color:#000}
+.plan-badge.purple{background:#a855f7;color:#fff}
+.plan-emoji{font-size:1.3rem;margin-bottom:6px}
+.plan-who{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:3px}
+.plan.elite .plan-who{color:#a855f7}
+.plan-name{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--white);margin-bottom:8px}
+.plan-price{font-family:var(--fh);font-size:1.7rem;font-weight:800;color:var(--white);line-height:1;margin-bottom:2px}
+.plan-price span{font-size:11px;color:var(--gray);font-family:var(--fb);font-weight:400}
+.plan-price.custom{font-size:1.2rem;color:#a855f7}
+.plan-market{font-size:10px;color:var(--gray);margin-bottom:3px}
+.plan-save{display:inline-block;font-size:9px;font-weight:600;color:var(--green);background:var(--green-dim);padding:2px 8px;border-radius:100px;margin-bottom:10px;white-space:nowrap}
+.plan.elite .plan-save{color:#a855f7;background:rgba(168,85,247,.1)}
+.plan-divider{border:none;border-top:1px solid var(--border);margin-bottom:9px}
+.plan-list{list-style:none;flex:1}
+.plan-list li{font-size:10.5px;color:var(--gray2);padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:flex-start;gap:5px;line-height:1.4}
+.plan-list li:last-child{border-bottom:none}
+.plan-list li::before{content:'✓';color:var(--green);font-size:9px;margin-top:1px;flex-shrink:0}
+.plan.elite .plan-list li::before{color:#a855f7}
+.plan-list li.hi{color:var(--green)}
+.plan.elite .plan-list li.hi{color:#a855f7}
+
+/* CREDIT NOTE */
+.credit-note{margin-top:1rem;padding:12px 16px;background:rgba(34,197,94,.06);border:1px solid var(--green-border);border-radius:10px;font-size:12.5px;color:var(--gray2);line-height:1.6}
+.credit-note strong{color:var(--green)}
+
+/* ADD-ON TABLE */
+.addon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:1rem}
+.addon-item{display:flex;justify-content:space-between;align-items:center;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:9px 13px;font-size:12px}
+.addon-name{color:var(--gray2)}
+.addon-price{color:var(--green);font-weight:600;font-family:var(--fh)}
+
+/* ANNUAL BADGE */
+.annual{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;background:rgba(34,197,94,.06);border:1px solid var(--green-border);border-radius:9px;font-size:12px;color:var(--gray2);margin-top:1rem}
+.annual strong{color:var(--green)}
+
+/* PROBLEM */
+.prob{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:1.1rem}
+.prob-icon{font-size:1.3rem;margin-bottom:8px}
+.prob-t{font-family:var(--fh);font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px}
+.prob-d{font-size:11px;color:var(--gray);line-height:1.6}
+
+/* PILLAR */
+.pillar{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:1rem;transition:border-color .2s}
+.pillar:hover{border-color:var(--green-border)}
+.pillar-h{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.pillar-ico{width:27px;height:27px;border-radius:7px;background:var(--green-dim);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.pillar-n{font-family:var(--fh);font-size:12px;font-weight:600;color:var(--white)}
+.pillar-list{list-style:none}
+.pillar-list li{font-size:10.5px;color:var(--gray);padding:2.5px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;gap:5px}
+.pillar-list li:last-child{border-bottom:none}
+.pillar-list li::before{content:'→';color:var(--green);font-size:9px;margin-top:2px;flex-shrink:0}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:1.3rem 0}
+.tbl th{text-align:left;padding:9px 14px;background:var(--bg3);color:var(--gray);font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:500;border-bottom:1px solid var(--border)}
+.tbl td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--white)}
+.tbl tr:last-child td{background:var(--green-dim);color:var(--green);font-family:var(--fh);font-weight:700;border-bottom:none}
+.tbl .gn{color:var(--green);font-weight:500}
+
+/* TIMELINE */
+.timeline{border-left:1px solid #222;padding-left:1.4rem;margin:1.4rem 0}
+.tl-item{position:relative;margin-bottom:1.3rem}
+.tl-item::before{content:'';position:absolute;left:-1.84rem;top:5px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.tl-month{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:2px}
+.tl-title{font-size:13.5px;font-weight:500;color:var(--white);margin-bottom:2px}
+.tl-detail{font-size:11px;color:var(--gray)}
+
+/* MOAT */
+.moat{background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--green);border-radius:0 13px 13px 0;padding:1.1rem 1.3rem}
+.moat-t{font-family:var(--fh);font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px}
+.moat-d{font-size:11px;color:var(--gray);line-height:1.6}
+
+/* TEAM */
+.team-card{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:1.3rem;text-align:center}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--green-dim);border:1px solid var(--green-border);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-size:14px;color:var(--green);margin:0 auto 9px}
+.team-n{font-family:var(--fh);font-size:12px;font-weight:600;color:var(--white);margin-bottom:2px}
+.team-r{font-size:11px;color:var(--gray);margin-bottom:7px}
+.tag{display:inline-block;font-size:9px;font-weight:600;letter-spacing:.05em;color:var(--green);background:var(--green-dim);padding:3px 9px;border-radius:100px}
+
+/* FUND */
+.fund{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:1.1rem}
+.fund-amt{font-family:var(--fh);font-size:1.5rem;font-weight:800;color:var(--green);margin-bottom:3px}
+.fund-l{font-size:12px;font-weight:500;color:var(--white);margin-bottom:3px}
+.fund-d{font-size:10.5px;color:var(--gray);line-height:1.5}
+
+/* JRN */
+.jrn-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:0}
+.jrn-year{font-family:var(--fh);font-size:10px;font-weight:600;color:var(--green);white-space:nowrap;min-width:85px;padding-top:2px}
+.jrn-text{font-size:12.5px;color:var(--gray2);padding-bottom:9px;border-bottom:1px solid var(--border);flex:1;line-height:1.5}
+.jrn-item:last-child .jrn-text{border-bottom:none}
+
+/* ASK */
+.ask-num{font-family:var(--fh);font-size:clamp(3.5rem,8vw,6.5rem);font-weight:800;color:var(--green);line-height:1;margin:.5rem 0 1.1rem;letter-spacing:-.03em}
+.eq-pill{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:11px;margin-bottom:1.8rem}
+.eq-val{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--green)}
+.eq-sub{font-size:12px;color:var(--gray)}
+
+/* CLOSING */
+.closing-q{font-family:var(--fh);font-size:clamp(1.2rem,2.4vw,1.8rem);font-weight:600;line-height:1.45;color:var(--white);max-width:700px;border-left:3px solid var(--green);padding-left:1.4rem;margin:1.8rem 0}
+.closing-q .g{color:var(--green)}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:.8rem}
+.chip{font-size:10.5px;color:var(--gray2);background:var(--bg3);border:1px solid var(--border);padding:4px 11px;border-radius:7px}
+
+/* FOOTER */
+.footer{position:fixed;bottom:0;left:0;right:0;z-index:998;display:flex;justify-content:space-between;align-items:center;padding:7px 3.5rem;background:rgba(8,8,8,.96);border-top:1px solid var(--border);font-size:10px;color:#2a2a2a;letter-spacing:.05em}
+.footer-brand{color:#333;font-family:var(--fh);font-weight:600}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.slide>*{animation:fadeUp .5s ease both}
+.slide>*:nth-child(2){animation-delay:.07s}
+.slide>*:nth-child(3){animation-delay:.13s}
+.slide>*:nth-child(4){animation-delay:.18s}
+.slide>*:nth-child(5){animation-delay:.23s}
+.slide>*:nth-child(6){animation-delay:.28s}
+
+@media(max-width:768px){
+  .slide{padding:5rem 1.25rem 2.5rem}
+  .topbar{padding:.8rem 1.25rem}
+  .nav-links{display:none}
+  .footer{padding:7px 1.25rem}
+  .g2,.g3,.g4,.plans{grid-template-columns:1fr}
+  .addon-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="logo"><div class="dot"></div>Createvyral</div>
+  <div class="nav-links">
+    <a href="#s1" class="nl">Intro</a>
+    <a href="#s1b" class="nl">Journey</a>
+    <a href="#s2" class="nl">Problem</a>
+    <a href="#s3" class="nl">Solution</a>
+    <a href="#s4" class="nl">Pricing</a>
+    <a href="#s5" class="nl">Traction</a>
+    <a href="#s6" class="nl">Math</a>
+    <a href="#s7" class="nl">Moat</a>
+    <a href="#s8" class="nl">Team</a>
+    <a href="#s9" class="nl">Roadmap</a>
+    <a href="#s9b" class="nl">Loan</a>
+    <a href="#s9c" class="nl">Studio</a>
+    <a href="#s12" class="nl">Govt</a>
+    <a href="#s10" class="nl">Ask</a>
+  </div>
+  <div class="nav-r">CONFIDENTIAL · APRIL 2026</div>
+</nav>
+
+<!-- SLIDE 1: HERO -->
+<section class="slide" id="s1">
+  <div class="lbl">Investor Deck · April 2026</div>
+  <h1>India's First<br><span class="g">Creator Life</span><br>Platform.</h1>
+  <div class="rule"></div>
+  <p class="sub">One subscription. Content production, CA-managed finances, legal protection and health coverage — everything a South Indian creator needs, built into one platform.</p>
+  <div class="g4" style="margin-bottom:1.8rem">
+    <div class="stat"><div class="stat-n">1,300+</div><div class="stat-l">Creators in network</div></div>
+    <div class="stat"><div class="stat-n">900+</div><div class="stat-l">Meme pages managed</div></div>
+    <div class="stat"><div class="stat-n">₹45L</div><div class="stat-l">Campaign value executed</div></div>
+    <div class="stat"><div class="stat-n">₹6L</div><div class="stat-l">Profit generated</div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:9px;padding:11px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:9px;width:fit-content">
+    <div class="dot"></div>
+    <span style="font-size:12.5px;color:var(--gray)">Incubated at <strong style="color:var(--white)">V-Hub, Mohan Babu University</strong> · Website live March 20, 2026</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: JOURNEY -->
+<section class="slide" id="s1b">
+  <div class="lbl">02 — Our Journey</div>
+  <h2>Built from<br><span class="g">zero. Proven</span><br>in the market.</h2>
+  <div class="rule"></div>
+  <div style="display:flex;flex-direction:column;gap:0">
+    <div class="jrn-item"><div class="jrn-year">Nov 2025</div><div class="jrn-text">Started <strong>Createvyral</strong> — built creator network from the ground up with existing investor support across South Indian markets</div></div>
+    <div class="jrn-item"><div class="jrn-year">Dec 2025</div><div class="jrn-text">Onboarded <strong>AstroTalk</strong> — within 1 month of starting, landed and executed a ₹45L campaign across Telugu, Tamil, Kannada and Malayalam markets</div></div>
+    <div class="jrn-item"><div class="jrn-year">Dec 2025–Feb 2026</div><div class="jrn-text">Managed full <strong>AstroTalk campaign + K. Bhagyaraj collab</strong> — ₹45L total campaign value, ₹6L profit in first 3 months</div></div>
+    <div class="jrn-item"><div class="jrn-year">Mar 20, 2026</div><div class="jrn-text"><strong>Website launched</strong> — platform product built and live, subscription model defined</div></div>
+    <div class="jrn-item"><div class="jrn-year">April 2026</div><div class="jrn-text">1,300+ creators · 900+ meme pages · CA partnerships in place · <strong>Raising ₹30L to launch full platform operations</strong></div></div>
+  </div>
+</section>
+
+<!-- SLIDE 3: PROBLEM -->
+<section class="slide" id="s2">
+  <div class="lbl">03 — Problem</div>
+  <h2>Creators earn.<br>But <span class="g">nobody</span><br>supports them.</h2>
+  <div class="rule"></div>
+  <p class="sub">50M+ creators in South India are running full businesses completely alone. Every need is fragmented across different apps, agencies and service providers.</p>
+  <div class="g3">
+    <div class="prob"><div class="prob-icon">🎬</div><div class="prob-t">No content support</div><div class="prob-d">No editors, no strategy. Creators burn out making everything alone with zero professional help.</div></div>
+    <div class="prob"><div class="prob-icon">💸</div><div class="prob-t">Zero financial management</div><div class="prob-d">Brand deal money comes in and goes out. No CA, no ITR filing, no investments. Money disappears.</div></div>
+    <div class="prob"><div class="prob-icon">⚖️</div><div class="prob-t">No legal protection</div><div class="prob-d">Creators sign brand deals blindly. No contract review. No IP protection. One bad deal destroys months of work.</div></div>
+    <div class="prob"><div class="prob-icon">🏥</div><div class="prob-t">No health cover</div><div class="prob-d">Freelancers get zero benefits. No health insurance. One hospital visit wipes out months of earnings.</div></div>
+    <div class="prob"><div class="prob-icon">📊</div><div class="prob-t">No growth system</div><div class="prob-d">Creators grow inconsistently with nobody tracking performance or building their brand pipeline.</div></div>
+    <div class="prob"><div class="prob-icon">🌏</div><div class="prob-t">Regional creators ignored</div><div class="prob-d">Every platform is built for Hindi and English. Telugu, Tamil, Kannada, Malayalam creators are invisible.</div></div>
+  </div>
+</section>
+
+<!-- SLIDE 4: SOLUTION -->
+<section class="slide" id="s3">
+  <div class="lbl">04 — Solution</div>
+  <h2>One platform.<br><span class="g">Six pillars.</span><br>Zero gaps.</h2>
+  <div class="rule"></div>
+  <p class="sub">Createvyral is the operating system for South Indian creators — content, finance, legal, health, growth and income all under one subscription.</p>
+  <div class="g3">
+    <div class="pillar"><div class="pillar-h"><div class="pillar-ico">🎬</div><div class="pillar-n">Content</div></div><ul class="pillar-list"><li>10–30 edited videos/month by plan</li><li>Shared or dedicated editor</li><li>Content strategy + scheduling</li><li>AI caption & script tool</li><li>Creator LMS access</li></ul></div>
+    <div class="pillar"><div class="pillar-h"><div class="pillar-ico">💰</div><div class="pillar-n">Finance</div></div><ul class="pillar-list"><li>Personal CA assigned (Pro+)</li><li>ITR + GST + TDS filing</li><li>Investment guidance — SIPs, stocks</li><li>Monthly P&L report</li><li>Brand deal invoicing support</li></ul></div>
+    <div class="pillar"><div class="pillar-h"><div class="pillar-ico">⚖️</div><div class="pillar-n">Legal</div></div><ul class="pillar-list"><li>Brand contract review</li><li>IP + copyright protection</li><li>Unlimited reviews (Pro+)</li><li>Law firm partnership backend</li></ul></div>
+    <div class="pillar"><div class="pillar-h"><div class="pillar-ico">🏥</div><div class="pillar-n">Health</div></div><ul class="pillar-list"><li>Group health insurance add-on</li><li>₹1,500/month for all plans</li><li>First platform in India doing this</li></ul></div>
+    <div class="pillar"><div class="pillar-h"><div class="pillar-ico">📈</div><div class="pillar-n">Growth</div></div><ul class="pillar-list"><li>Dedicated growth manager (Pro+)</li><li>Creator credit score</li><li>Collab matchmaking</li><li>Verified by Createvyral badge</li></ul></div>
+    <div class="pillar"><div class="pillar-h"><div class="pillar-ico">💸</div><div class="pillar-n">Income</div></div><ul class="pillar-list"><li>Brand deal pipeline access</li><li>Fully managed pipeline (Elite)</li><li>Gear loan — DJI, mic, gimbal</li><li>15% off on annual billing</li></ul></div>
+  </div>
+</section>
+
+<!-- SLIDE 5: PRICING -->
+<section class="slide" id="s4">
+  <div class="lbl">05 — Pricing Model</div>
+  <h2>Four plans.<br><span class="g">Every creator</span><br>stage covered.</h2>
+  <div class="rule"></div>
+  <p class="sub">Tiered by follower size — not just features. Outside market rate is ₹1,000 per video. Every plan delivers massive savings versus hiring a freelance editor alone.</p>
+
+  <div class="plans">
+    <!-- SPARK -->
+    <div class="plan">
+      <div class="plan-emoji">⚡</div>
+      <div class="plan-who">Under 50K followers</div>
+      <div class="plan-name">Spark</div>
+      <div class="plan-price">₹6,999<span>/month</span></div>
+      <div class="plan-market">Market value: ₹10,000/mo</div>
+      <div class="plan-save">Save ₹3,001/month</div>
+      <hr class="plan-divider">
+      <ul class="plan-list">
+        <li>10 edited videos/month</li>
+        <li>Shared editor pool</li>
+        <li>72-hour delivery</li>
+        <li>Create Vyral LMS access</li>
+        <li>Basic content scheduling</li>
+        <li>Extra video at ₹699 each</li>
+      </ul>
+    </div>
+    <!-- GROWTH -->
+    <div class="plan hot">
+      <div class="plan-badge green">Most Popular</div>
+      <div class="plan-emoji">🚀</div>
+      <div class="plan-who">50K – 150K followers</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price">₹13,999<span>/month</span></div>
+      <div class="plan-market">Market value: ₹24,000/mo</div>
+      <div class="plan-save">Save ₹10,001/month</div>
+      <hr class="plan-divider">
+      <ul class="plan-list">
+        <li>24 edited videos/month</li>
+        <li class="hi">Dedicated editor (1:5 ratio)</li>
+        <li>2 CA calls per quarter</li>
+        <li>1 contract review/month</li>
+        <li>Verified by Createvyral badge</li>
+        <li>Creator collab matchmaking</li>
+        <li>Extra video at ₹699 each</li>
+      </ul>
+    </div>
+    <!-- PRO -->
+    <div class="plan">
+      <div class="plan-emoji">👑</div>
+      <div class="plan-who">150K – 500K followers</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">₹26,999<span>/month</span></div>
+      <div class="plan-market">Market value: ₹30,000/mo</div>
+      <div class="plan-save">Save ₹3,001/month</div>
+      <hr class="plan-divider">
+      <ul class="plan-list">
+        <li>30 edited videos/month</li>
+        <li class="hi">Senior dedicated editor</li>
+        <li class="hi">Personal CA — GST, ITR, TDS</li>
+        <li class="hi">Annual ITR filing included</li>
+        <li class="hi">Unlimited contract reviews</li>
+        <li class="hi">Dedicated growth manager</li>
+        <li>Gear loan access</li>
+        <li>Extra video at ₹699 each</li>
+      </ul>
+    </div>
+    <!-- ELITE -->
+    <div class="plan elite">
+      <div class="plan-badge purple">Top Tier</div>
+      <div class="plan-emoji">💎</div>
+      <div class="plan-who">500K+ followers</div>
+      <div class="plan-name">Elite</div>
+      <div class="plan-price custom">Custom<span> / ₹50,000+</span></div>
+      <div class="plan-market">Fully customised pricing</div>
+      <div class="plan-save">Everything included</div>
+      <hr class="plan-divider">
+      <ul class="plan-list">
+        <li class="hi">Everything in Pro</li>
+        <li class="hi">Custom editing volume</li>
+        <li class="hi">Priority turnaround</li>
+        <li class="hi">Direct founder access</li>
+        <li class="hi">Health insurance add-on</li>
+        <li class="hi">Fully managed brand pipeline</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="credit-note">
+    📽️ <strong>Long video rule:</strong> If a creator needs a long-form video edited, it counts as <strong>3 short video credits</strong> from their monthly limit. Keeps quality high and prevents misuse.
+  </div>
+
+  <div style="margin-top:1rem">
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:9px">Add-Ons — Available Across All Plans</div>
+    <div class="addon-grid">
+      <div class="addon-item"><span class="addon-name">Extra video</span><span class="addon-price">₹699/video</span></div>
+      <div class="addon-item"><span class="addon-name">Health insurance</span><span class="addon-price">+₹1,500/mo</span></div>
+      <div class="addon-item"><span class="addon-name">Gear loan</span><span class="addon-price">+₹2,000/mo</span></div>
+      <div class="addon-item"><span class="addon-name">Extra contract review</span><span class="addon-price">₹1,500/review</span></div>
+    </div>
+    <div class="annual">🎯 <strong>Annual billing discount — 15% off</strong> &nbsp;Lock creators in long-term with a simple annual incentive</div>
+  </div>
+</section>
+
+<!-- SLIDE 6: TRACTION -->
+<section class="slide" id="s5">
+  <div class="lbl">06 — Traction</div>
+  <h2>Real money.<br><span class="g">Real campaigns.</span><br>Real proof.</h2>
+  <div class="rule"></div>
+  <p class="sub">Everything below was built before raising a single rupee of external investment — from a college campus in Tirupati.</p>
+  <div class="g4" style="margin-bottom:1.4rem">
+    <div class="stat"><div class="stat-n">1,300+</div><div class="stat-l">Creators in network</div></div>
+    <div class="stat"><div class="stat-n">900+</div><div class="stat-l">Meme pages managed</div></div>
+    <div class="stat"><div class="stat-n">₹45L</div><div class="stat-l">Total campaign value</div></div>
+    <div class="stat"><div class="stat-n">₹6L</div><div class="stat-l">Profit generated</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:11px">Campaign Proof</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--gray)">Brand client</span><span style="color:var(--green);font-weight:600">AstroTalk</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--gray)">Celebrity collab</span><span style="color:var(--white)">K. Bhagyaraj</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--gray)">Campaign period</span><span style="color:var(--white)">Dec 2025 – Feb 2026</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:12.5px"><span style="color:var(--gray)">Languages</span><span style="color:var(--white)">Telugu · Tamil · Kannada · Malayalam</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:11px">Platform Status</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--gray)">Website launched</span><span style="color:var(--white)">March 20, 2026</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--gray)">Full operations</span><span style="color:var(--green);font-weight:600">Launching with this raise</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--gray)">CA partnerships</span><span style="color:var(--green);font-weight:600">Already in place</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:12.5px"><span style="color:var(--gray)">Institutional backing</span><span style="color:var(--white)">V-Hub, MBU Tirupati</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: MRR MATH -->
+<section class="slide" id="s6">
+  <div class="lbl">07 — The Math</div>
+  <h2>10% conversion =<br><span class="g">₹20L+ MRR.</span></h2>
+  <div class="rule"></div>
+  <p class="sub">1,300+ creators already in our network. Distribution is built. The investment converts this into recurring subscription revenue.</p>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>Plan</th><th>Price</th><th>Followers</th><th>Creators (10%)</th><th>Monthly Revenue</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>⚡ Spark</td><td class="gn">₹6,999</td><td style="color:var(--gray)">Under 50K</td><td>60 creators</td><td class="gn">₹4,19,940</td></tr>
+      <tr><td>🚀 Growth</td><td class="gn">₹13,999</td><td style="color:var(--gray)">50K–150K</td><td>50 creators</td><td class="gn">₹6,99,950</td></tr>
+      <tr><td>👑 Pro</td><td class="gn">₹26,999</td><td style="color:var(--gray)">150K–500K</td><td>15 creators</td><td class="gn">₹4,04,985</td></tr>
+      <tr><td>💎 Elite</td><td class="gn">₹50,000+</td><td style="color:var(--gray)">500K+</td><td>5 creators</td><td class="gn">₹2,50,000</td></tr>
+      <tr><td colspan="3">+ Add-ons + extra videos + annual billing</td><td>130 creators</td><td>₹2,50,000+</td></tr>
+      <tr><td colspan="4"><strong>TOTAL — 10% conversion</strong></td><td>₹20,24,875/mo</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;color:var(--gray);margin-top:.5rem">At 20% conversion → <strong style="color:var(--green)">₹40L+ MRR</strong>. The network exists. Conversion is the only variable.</p>
+</section>
+
+<!-- SLIDE 8: MOAT -->
+<section class="slide" id="s7">
+  <div class="lbl">08 — Competitive Moat</div>
+  <h2>Nobody can<br><span class="g">copy this.</span></h2>
+  <div class="rule"></div>
+  <p class="sub">Five compounding moats that make Createvyral extremely difficult to replicate — especially for a competitor starting from zero today.</p>
+  <div class="g2">
+    <div class="moat"><div class="moat-t">Distribution built before funding</div><div class="moat-d">1,300+ creators and 900+ meme pages already in the network with zero external investment. Getting distribution is the hardest part. We already did it.</div></div>
+    <div class="moat"><div class="moat-t">CA dependency = near-zero churn</div><div class="moat-d">Once a creator's ITR, investments and financial records are managed by us, switching cost is enormous. No other creator platform has this lock-in.</div></div>
+    <div class="moat"><div class="moat-t">Regional language depth</div><div class="moat-d">Telugu, Tamil, Kannada, Malayalam — we built in South India for South India. Every national competitor focuses on Hindi and English. We own this market.</div></div>
+    <div class="moat"><div class="moat-t">4-tier model impossible to rush</div><div class="moat-d">CA partnerships, legal tie-ups, health insurance, gear inventory, Elite custom ops — each pillar takes months to set up. We're already building them all.</div></div>
+  </div>
+  <div style="margin-top:1rem;padding:13px 17px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:11px;font-size:12.5px;color:var(--gray2)">
+    No creator platform in India is doing content + finance + legal + health under one roof. <strong style="color:var(--white)">Especially not for South Indian creators in their own language.</strong>
+  </div>
+</section>
+
+<!-- SLIDE 9: TEAM -->
+<section class="slide" id="s8">
+  <div class="lbl">09 — Team</div>
+  <h2>Young.<br><span class="g">Proven.</span><br>Hungry.</h2>
+  <div class="rule"></div>
+  <div class="g3" style="margin-bottom:1.1rem">
+    <div class="team-card"><div class="avatar">BS</div><div class="team-n">Balajii Swaroop</div><div class="team-r">Founder & CEO</div><div class="tag">20 yrs · AWS Certified</div></div>
+    <div class="team-card"><div class="avatar">SH</div><div class="team-n">Sajja Hanish Chowdarty</div><div class="team-r">Co-Founder</div><div class="tag">Operations & Strategy</div></div>
+    <div class="team-card"><div class="avatar">VH</div><div class="team-n">V-Hub · MBU</div><div class="team-r">Incubation Partner</div><div class="tag">Equity · Mentor · Workspace</div></div>
+  </div>
+  <div class="card">
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:9px">7-member execution team covers</div>
+    <div class="chips">
+      <div class="chip">Video editing</div>
+      <div class="chip">Influencer outreach</div>
+      <div class="chip">Brand operations</div>
+      <div class="chip">Creator management</div>
+      <div class="chip">Tech & platform</div>
+      <div class="chip">CA coordination</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: ROADMAP -->
+<section class="slide" id="s9">
+  <div class="lbl">10 — Roadmap</div>
+  <h2>Founding 50.<br><span class="g">Then scale.</span></h2>
+  <div class="rule"></div>
+  <p class="sub">Starting with a curated Founding 50 creator cohort. Controlled quality, measurable results. Then opening to the full 1,300 creator network once the model is proven.</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-month">Now — Week 1–2</div><div class="tl-title">Hire editors + set up operations</div><div class="tl-detail">5 dedicated editors hired · Google Drive + Notion ops system · 48–72hr delivery SLA locked</div></div>
+    <div class="tl-item"><div class="tl-month">Week 3–4</div><div class="tl-title">Founding 50 creator launch</div><div class="tl-detail">Curated 50 creators from existing network · Special founding pricing · First paying subscribers</div></div>
+    <div class="tl-item"><div class="tl-month">Month 1–2</div><div class="tl-title">Deliver and collect proof</div><div class="tl-detail">Testimonials · Growth data · Creator success reels · Iron out all ops issues</div></div>
+    <div class="tl-item"><div class="tl-month">Month 3</div><div class="tl-title">Open to full 1,300 creator network</div><div class="tl-detail">Referral program · Paid ads · Regional reel challenges · Scale subscriptions</div></div>
+    <div class="tl-item"><div class="tl-month">Month 3–4</div><div class="tl-title">Pro + Elite tiers fully operational</div><div class="tl-detail">CA + Legal + Health live · 300+ paying subscribers · ₹10L+ MRR</div></div>
+    <div class="tl-item"><div class="tl-month">Month 6</div><div class="tl-title">Creator Loan launch + ₹20L+ MRR</div><div class="tl-detail">CIBIL + Creator Credit Score model · NBFC partnership · Series A ready</div></div>
+  </div>
+</section>
+
+<!-- SLIDE 11: CREATOR LOAN -->
+<section class="slide" id="s9b">
+  <div class="lbl">11 — Coming at Month 6</div>
+  <h2>Creator <span class="g">Loans.</span><br>No bank does this.<br>We will.</h2>
+  <div class="rule"></div>
+  <p class="sub">Creators earn inconsistently. Banks reject them — no salary slip, no loan. We already have their income data, ITR, Creator Credit Score and CIBIL. We use all four to unlock loans no bank will give them.</p>
+  <div class="g2" style="margin-bottom:1.1rem">
+    <div class="card">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:11px">Eligibility Model</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--gray)">Creator Credit Score (our internal)</span><span style="color:var(--green);font-weight:700;font-family:var(--fh)">40%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--gray)">CIBIL Score</span><span style="color:var(--green);font-weight:700;font-family:var(--fh)">30%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px"><span style="color:var(--gray)">Monthly income proof (brand deals)</span><span style="color:var(--green);font-weight:700;font-family:var(--fh)">20%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:12.5px"><span style="color:var(--gray)">Platform tenure on Createvyral</span><span style="color:var(--green);font-weight:700;font-family:var(--fh)">10%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:11px">Zero Lending Risk Model</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="padding:8px 0;border-bottom:1px solid var(--border)"><div style="font-size:12.5px;color:var(--white);font-weight:500">NBFC Partnership</div><div style="font-size:11px;color:var(--gray);margin-top:2px">KreditBee, MoneyTap or Lendingkart give the actual loan — we send eligible creators</div></div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--border)"><div style="font-size:12.5px;color:var(--white);font-weight:500">Revenue Share</div><div style="font-size:11px;color:var(--gray);margin-top:2px">We earn 1–3% of every loan disbursed — pure income, zero default risk</div></div>
+        <div style="padding:8px 0"><div style="font-size:12.5px;color:var(--white);font-weight:500">Co-branded Product</div><div style="font-size:11px;color:var(--gray);margin-top:2px">"Createvyral Creator Loan" — our brand stays front and centre</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card" style="border-top:2px solid var(--green)"><div style="font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Micro Loan</div><div style="font-family:var(--fh);font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:3px">₹10K – ₹50K</div><div style="font-size:11px;color:var(--gray)">Spark plan creators — gear, content costs</div></div>
+    <div class="card" style="border-top:2px solid var(--green)"><div style="font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Growth Loan</div><div style="font-family:var(--fh);font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:3px">₹50K – ₹2L</div><div style="font-size:11px;color:var(--gray)">Growth plan — studio, travel, production</div></div>
+    <div class="card" style="border-top:2px solid var(--green)"><div style="font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Pro Loan</div><div style="font-family:var(--fh);font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:3px">₹2L – ₹10L</div><div style="font-size:11px;color:var(--gray)">Pro/Elite — team, expansion, brand building</div></div>
+  </div>
+</section>
+
+<!-- SLIDE 12: SHORT SERIES CONTENT STUDIO -->
+<section class="slide" id="s9c">
+  <div class="lbl">12 — Content Studio Model</div>
+  <h2>We don't just<br>edit content.<br><span class="g">We produce it.</span></h2>
+  <div class="rule"></div>
+  <p class="sub">If a creator prepares compelling short series content and our internal team sees potential in it — we take it, produce it professionally, distribute it and monetize it. Creator earns a revenue share. We earn a platform share. Zero upfront cost to anyone.</p>
+
+  <div class="g2" style="margin-bottom:1.2rem">
+    <div class="card">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:11px">How It Works</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="padding:9px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:12.5px;color:var(--white);font-weight:500;margin-bottom:2px">01 — Creator submits concept</div>
+          <div style="font-size:11px;color:var(--gray)">Any Createvyral creator pitches a short series idea — script, concept or rough footage</div>
+        </div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:12.5px;color:var(--white);font-weight:500;margin-bottom:2px">02 — Internal team reviews</div>
+          <div style="font-size:11px;color:var(--gray)">Our editorial team evaluates for audience fit, regional language potential and virality</div>
+        </div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:12.5px;color:var(--white);font-weight:500;margin-bottom:2px">03 — We produce it</div>
+          <div style="font-size:11px;color:var(--gray)">Our editors, scriptwriters and production team take over — zero cost to the creator</div>
+        </div>
+        <div style="padding:9px 0">
+          <div style="font-size:12.5px;color:var(--white);font-weight:500;margin-bottom:2px">04 — Distribute and monetize</div>
+          <div style="font-size:11px;color:var(--gray)">Content goes live across platforms — AdSense, brand integrations, licensing deals</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:11px">Revenue Share Model</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--gray)">Creator share</span><span style="color:var(--green);font-weight:700;font-family:var(--fh);font-size:1.2rem">60%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--gray)">Createvyral platform share</span><span style="color:var(--green);font-weight:700;font-family:var(--fh);font-size:1.2rem">40%</span></div>
+        <div style="padding:9px 0;border-bottom:1px solid var(--border)"><div style="font-size:11px;color:var(--gray)">Revenue sources — AdSense earnings, brand integrations, content licensing, OTT syndication</div></div>
+        <div style="padding:9px 0"><div style="font-size:11px;color:var(--gray)">Zero upfront investment from creator. Zero risk. Pure upside for both sides.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g3" style="margin-bottom:1.2rem">
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div style="font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">For Creators</div>
+      <div style="font-size:13px;color:var(--white);font-weight:500;margin-bottom:4px">Extra income stream</div>
+      <div style="font-size:11px;color:var(--gray);line-height:1.5">Earn 60% of all monetization on content they conceptualized — with zero production cost</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div style="font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">For Createvyral</div>
+      <div style="font-size:13px;color:var(--white);font-weight:500;margin-bottom:4px">New revenue vertical</div>
+      <div style="font-size:11px;color:var(--gray);line-height:1.5">40% platform share on all monetized series — recurring revenue beyond subscriptions</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div style="font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Content Types</div>
+      <div style="font-size:13px;color:var(--white);font-weight:500;margin-bottom:4px">Short series formats</div>
+      <div style="font-size:11px;color:var(--gray);line-height:1.5">Mini web series, docuseries, comedy sketches, reality formats — Telugu, Tamil, Kannada, Malayalam</div>
+    </div>
+  </div>
+
+  <div style="padding:14px 18px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:12px;font-size:13px;color:var(--gray2)">
+    This is not just a subscription platform anymore. <strong style="color:var(--white)">Createvyral becomes a content studio — owning IP, generating passive revenue and building a South Indian content library that brands and OTT platforms will pay to access.</strong>
+  </div>
+</section>
+
+<!-- SLIDE 13: GOVT -->
+<section class="slide" id="s12">
+  <div class="lbl">13 — The Biggest Opportunity</div>
+  <h2>The Government<br>just <span class="g">validated</span><br>everything we build.</h2>
+  <div class="rule"></div>
+  <p class="sub">The Rajya Sabha passed the National Creator Economy Bill, 2026 on April 14, 2026 — formally recognizing creators as professionals and making everything Createvyral does legally mandatory for professional creators in India.</p>
+  <div class="g2" style="margin-bottom:1.1rem">
+    <div class="card">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:11px">Bill Requirements vs Createvyral</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><span style="color:var(--gray)">Professional registration for creators</span><span style="color:var(--green);font-weight:600;font-size:10px">✓ Our onboarding</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><span style="color:var(--gray)">Creator Welfare Fund — health insurance</span><span style="color:var(--green);font-weight:600;font-size:10px">✓ All plans add-on</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><span style="color:var(--gray)">Standardized brand contracts</span><span style="color:var(--green);font-weight:600;font-size:10px">✓ Legal pillar</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><span style="color:var(--gray)">Paid partnership transparency</span><span style="color:var(--green);font-weight:600;font-size:10px">✓ CA + invoicing</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:12px"><span style="color:var(--gray)">Brand dispute resolution</span><span style="color:var(--green);font-weight:600;font-size:10px">✓ Growth manager + legal</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:11px">Who We Will Approach</div>
+      <div style="display:flex;flex-direction:column">
+        <div style="padding:7px 0;border-bottom:1px solid var(--border)"><div style="font-size:12px;color:var(--white);font-weight:500">Ministry of I&B</div><div style="font-size:10.5px;color:var(--gray);margin-top:1px">They oversee digital content — direct bill implementors</div></div>
+        <div style="padding:7px 0;border-bottom:1px solid var(--border)"><div style="font-size:12px;color:var(--white);font-weight:500">DPIIT — Startup India</div><div style="font-size:10.5px;color:var(--gray);margin-top:1px">Non-dilutive grant funding + national recognition</div></div>
+        <div style="padding:7px 0;border-bottom:1px solid var(--border)"><div style="font-size:12px;color:var(--white);font-weight:500">Skill India / NSDC</div><div style="font-size:10.5px;color:var(--gray);margin-top:1px">Creator LMS + certification tie-up</div></div>
+        <div style="padding:7px 0"><div style="font-size:12px;color:var(--white);font-weight:500">Govt of Andhra Pradesh</div><div style="font-size:10.5px;color:var(--gray);margin-top:1px">Local first — V-Hub connection · AP Creator Hub</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:14px 18px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:11px;font-size:12.5px;color:var(--gray2)">
+    We are not chasing the market. <strong style="color:var(--white)">The Government of India just passed a law that makes Createvyral mandatory.</strong> We prove the model in South India first — then apply to become the official private sector compliance and registration partner for the National Creator Economy Bill across India.
+  </div>
+</section>
+
+<!-- SLIDE 13: ASK -->
+<section class="slide" id="s10">
+  <div class="lbl">14 — The Ask</div>
+  <h2>We are raising</h2>
+  <div class="ask-num">₹30 Lakhs</div>
+  <div class="eq-pill">
+    <div class="eq-val">15% equity</div>
+    <div class="eq-sub">· Values Createvyral at ₹2 Crore</div>
+  </div>
+  <div class="g3">
+    <div class="fund"><div class="fund-amt">₹8L</div><div class="fund-l">Creator Acquisition</div><div class="fund-d">Paid ads, promos, regional campaigns to convert 1,300 creator network into paying subscribers</div></div>
+    <div class="fund"><div class="fund-amt">₹6L</div><div class="fund-l">Tech & Platform</div><div class="fund-d">Creator dashboard, finance portal, AI content tool, credit score system build-out</div></div>
+    <div class="fund"><div class="fund-amt">₹6L</div><div class="fund-l">Team Expansion</div><div class="fund-d">Scale from 7 to 15+ members — editors, growth managers, CA coordinators, ops</div></div>
+    <div class="fund"><div class="fund-amt">₹4L</div><div class="fund-l">CA & Legal Setup</div><div class="fund-d">Pro + Elite tier ops — CA integration, legal firm tie-up, creator onboarding flow</div></div>
+    <div class="fund"><div class="fund-amt">₹3L</div><div class="fund-l">Gear & Operations</div><div class="fund-d">Gear inventory for Growth + Pro plans, shoot equipment, operational infrastructure</div></div>
+    <div class="fund"><div class="fund-amt">₹3L</div><div class="fund-l">Buffer & Legal</div><div class="fund-d">LLP registration completion, working capital, unexpected operational costs</div></div>
+  </div>
+</section>
+
+<!-- SLIDE 14: CLOSING -->
+<section class="slide" id="s11">
+  <div class="lbl">15 — Closing</div>
+  <div class="closing-q">"We built a <span class="g">1,300+ creator network</span> and executed ₹45 lakhs in campaigns — from a college campus with zero external funding. The Government of India just passed a law that makes everything we build mandatory. <span class="g">The network is built. The law is on our side. We just need fuel to ignite it.</span>"</div>
+  <div class="rule"></div>
+  <p class="sub">No creator platform in India handles content, money, legal and health under one roof. Especially not in Telugu, Tamil, Kannada and Malayalam. That is the Createvyral opportunity.</p>
+  <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:.5rem">
+    <div class="card" style="width:fit-content">
+      <div style="font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Founded by</div>
+      <div style="font-size:14px;color:var(--white);font-weight:500;font-family:var(--fh)">Balajii Swaroop Andhavarapu</div>
+      <div style="font-size:11.5px;color:var(--gray);margin-top:2px">Createvyral · V-Hub, MBU Tirupati</div>
+    </div>
+    <div class="card" style="width:fit-content;border-color:var(--green-border);background:var(--green-dim)">
+      <div style="font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">Raising</div>
+      <div style="font-size:14px;color:var(--green);font-weight:700;font-family:var(--fh)">₹30 Lakhs · 15% Equity · ₹2 Crore Valuation</div>
+      <div style="font-size:11.5px;color:var(--gray);margin-top:2px">Createvyral Marketing LLP · In registration</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">Createvyral</div>
+  <div>Confidential — Investor Discussion Only · April 2026</div>
+  <div>V-Hub Incubated · MBU Tirupati</div>
+</footer>
+
+</body>
+</html>
